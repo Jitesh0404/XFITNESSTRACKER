@@ -204,12 +204,8 @@ function App() {
                     <span>{record.date}</span>
                   </div>
                   <div className="record-calories">
-                    <span>
-                      Calories Intake = {record.calorieIntake}
-                    </span>
-                    <span>
-                      Calories Burned = {record.calorieBurned}
-                    </span>
+                    <span>Calories Intake = {record.calorieIntake}</span>
+                    <span>Calories Burned = {record.calorieBurned}</span>
                   </div>
                   <div className="record-actions">
                     <button
