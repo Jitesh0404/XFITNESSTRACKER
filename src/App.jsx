@@ -54,6 +54,7 @@ function App() {
       const dayRecords = records.filter((record) => record.date === dateKey);
 
       return {
+        date: dateKey,
         day: new Intl.DateTimeFormat("en", { weekday: "short" }).format(date),
         intake: dayRecords.reduce(
           (sum, record) => sum + Number(record.calorieIntake || 0),
@@ -66,6 +67,9 @@ function App() {
       };
     });
   }, [records]);
+  const hasWeeklyRecords = weeklyData.some((day) =>
+    records.some((record) => record.date === day.date),
+  );
 
   const pieData = useMemo(() => {
     const intake = records.reduce(
@@ -128,7 +132,7 @@ function App() {
           <UpdateData onAddData={openAddDialog} />
         </div>
 
-        {records.length > 0 && (
+        {hasWeeklyRecords && (
           <section className="dashboard-panel chart-panel weekly-panel">
             <div className="panel-heading">
               <h2>Weekly Health Trends</h2>
@@ -197,16 +201,14 @@ function App() {
                     <strong>
                       {record.description || "Daily health record"}
                     </strong>
-                    <span>
-                      {new Date(`${record.date}T00:00:00`).toLocaleDateString()}
-                    </span>
+                    <span>{record.date}</span>
                   </div>
                   <div className="record-calories">
                     <span>
-                      <b>{record.calorieIntake}</b> in
+                      Calories Intake = {record.calorieIntake}
                     </span>
                     <span>
-                      <b>{record.calorieBurned}</b> out
+                      Calories Burned = {record.calorieBurned}
                     </span>
                   </div>
                   <div className="record-actions">

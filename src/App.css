@@ -244,9 +244,9 @@ input {
 }
 
 .record-calories {
-	display: grid;
-	grid-template-columns: repeat(2, auto);
-	gap: 9px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
 	white-space: nowrap;
 }
 
